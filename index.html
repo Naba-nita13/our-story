@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Story — Nabanita &amp; Tonmoy</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#FAF6F0',
+            ivory: '#FBF7F2',
+            cream: '#F2EAE0',
+            blush: '#E6D3CE',
+            rose: '#B87D7B',
+            sage: '#7F9183',
+            dusty: '#7E8F9E',
+            burgundy: '#6E3B46',
+            wine: '#4A262E',
+            ink: '#2E2627',
+            muted: '#6D5F62'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --glass-bg: rgba(251, 247, 242, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-shadow: 0 14px 40px rgba(74, 38, 46, 0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(230, 211, 206, 0.48), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(126, 143, 158, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(127, 145, 131, 0.16), transparent 48%),
+        #FAF6F0;
+      color: #2E2627;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: clip;
+    }
+
+    .dot-grain {
+      background-image: radial-gradient(rgba(110, 59, 70, 0.09) 0.75px, transparent 0.75px);
+      background-size: 18px 18px;
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px) saturate(135%);
+      -webkit-backdrop-filter: blur(14px) saturate(135%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .glass-strong {
+      background: rgba(251, 247, 242, 0.88);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 20px 55px rgba(74, 38, 46, 0.12);
+    }
+
+    .bubble {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.9), rgba(230, 211, 206, 0.25) 55%, rgba(126, 143, 158, 0.12) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.75), 0 8px 24px rgba(110, 59, 70, 0.06);
+      animation: floatBubble var(--dur, 18s) ease-in-out infinite;
+    }
+
+    @keyframes floatBubble {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
+      50% { transform: translate3d(var(--dx, 18px), var(--dy, -36px), 0) scale(1.06); opacity: 0.9; }
+    }
+
+    .butterfly {
+      position: fixed;
+      pointer-events: none;
+      z-index: 2;
+      animation: butterflyDrift var(--bdur, 22s) ease-in-out infinite;
+    }
+    .butterfly .wing-l { transform-origin: 36px 28px; animation: flapL 0.42s ease-in-out infinite alternate; }
+    .butterfly .wing-r { transform-origin: 36px 28px; animation: flapR 0.42s ease-in-out infinite alternate; }
+    @keyframes flapL { from { transform: rotateY(0deg); } to { transform: rotateY(62deg); } }
+    @keyframes flapR { from { transform: rotateY(0deg); } to { transform: rotateY(-62deg); } }
+    @keyframes butterflyDrift {
+      0% { transform: translate3d(0, 0, 0) rotate(-6deg); }
+      33% { transform: translate3d(42px, -28px, 0) rotate(8deg); }
+      66% { transform: translate3d(-24px, -54px, 0) rotate(-4deg); }
+      100% { transform: translate3d(0, 0, 0) rotate(-6deg); }
+    }
+
+    .bloom-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-size: 18px;
+      color: #B87D7B;
+      transform: translate(-50%, -50%);
+      animation: heartPop 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes heartPop {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.6); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--bx, 0px)), calc(-50% - 76px)) scale(1.45); }
+    }
+
+    .polaroid { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+    .polaroid:hover { transform: rotate(0deg) translateY(-6px) scale(1.02) !important; }
+
+    @media print {
+      .no-print, #audio-dock, #ambient-layer, #toast-container,
+      #lightbox-modal, #memory-modal, #customize-drawer, #drawer-backdrop {
+        display: none !important;
+      }
+      body { background: #FAF6F0 !important; color: #2E2627 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .glass, .glass-strong { background: #FBF7F2 !important; backdrop-filter: none !important; box-shadow: none !important; border: 1px solid #E6D3CE !important; }
+      section, article { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="dot-grain min-h-screen text-ink selection:bg-blush selection:text-wine">
+
+  <!-- Ambient Glass Bubbles & Butterflies -->
+  <div id="ambient-layer" class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <div class="bubble w-24 h-24 top-24 left-[7%]" style="--dur:19s;--dx:20px;--dy:-32px;"></div>
+    <div class="bubble w-14 h-14 top-60 right-[10%]" style="--dur:15s;--dx:-22px;--dy:-28px;"></div>
+    <div class="bubble w-32 h-32 bottom-40 left-[14%]" style="--dur:24s;--dx:26px;--dy:-40px;"></div>
+    <div class="bubble w-16 h-16 top-[46%] right-[6%]" style="--dur:17s;--dx:-16px;--dy:-34px;"></div>
+
+    <svg class="butterfly w-14 h-12 top-32 right-[18%]" style="--bdur:20s;" viewBox="0 0 72 56" fill="none">
+      <g class="wing-l">
+        <path d="M36 28 C22 8, 6 12, 10 27 C12 34, 24 34, 36 28 Z" fill="rgba(230,211,206,0.78)" stroke="#B87D7B" stroke-width="1.2"/>
+        <path d="M36 29 C24 33, 15 44, 22 49 C28 52, 34 41, 36 29 Z" fill="rgba(184,125,123,0.45)" stroke="#B87D7B" stroke-width="1.1"/>
+      </g>
+      <g class="wing-r">
+        <path d="M36 28 C50 8, 66 12, 62 27 C60 34, 48 34, 36 28 Z" fill="rgba(230,211,206,0.78)" stroke="#B87D7B" stroke-width="1.2"/>
+        <path d="M36 29 C48 33, 57 44, 50 49 C44 52, 38 41, 36 29 Z" fill="rgba(184,125,123,0.45)" stroke="#B87D7B" stroke-width="1.1"/>
+      </g>
+      <ellipse cx="36" cy="30" rx="2.1" ry="11" fill="#6E3B46"/>
+    </svg>
+
+    <svg class="butterfly w-12 h-10 bottom-56 right-[26%]" style="--bdur:25s;" viewBox="0 0 72 56" fill="none">
+      <g class="wing-l"><path d="M36 28 C22 10, 8 14, 12 28 C14 34, 25 34, 36 28 Z" fill="rgba(126,143,158,0.34)" stroke="#7E8F9E" stroke-width="1.2"/></g>
+      <g class="wing-r"><path d="M36 28 C50 10, 64 14, 60 28 C58 34, 47 34, 36 28 Z" fill="rgba(126,143,158,0.34)" stroke="#7E8F9E" stroke-width="1.2"/></g>
+      <ellipse cx="36" cy="30" rx="2" ry="10" fill="#4A262E"/>
+    </svg>
+  </div>
+
+  <!-- 1. Sticky Top Navigation Bar -->
+  <header class="no-print sticky top-0 z-40 glass border-b border-white/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-wine truncate">
+        <span id="nav-couple-names">Nabanita &amp; Tonmoy</span> <span class="text-rose">♡</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-muted">
+        <a href="#story" class="hover:text-burgundy transition">Our Story</a>
+        <a href="#scrapbook" class="hover:text-burgundy transition">Scrapbook</a>
+        <a href="#notes" class="hover:text-burgundy transition">Love Notes</a>
+        <a href="#future" class="hover:text-burgundy transition">Future Dates</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <span id="cloud-status-pill" class="inline-flex px-2.5 py-1 rounded-full text-[11px] bg-cream text-muted border border-blush/70">Local only</span>
+        <button id="ambient-toggle-btn" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium glass hover:bg-white/90 transition text-burgundy">♪ Ambient: Off</button>
+        <button id="print-pdf-btn" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium bg-cream/90 hover:bg-blush/70 transition text-wine border border-blush">Print / PDF</button>
+        <button id="open-customize-btn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-burgundy text-ivory hover:bg-wine transition shadow-sm">Customize</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Cover Photo Hero -->
+  <section id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-14">
+    <div class="relative rounded-[2rem] overflow-hidden glass-strong min-h-[480px] sm:min-h-[540px] flex items-end">
+      <img id="cover-image" src="" alt="Cover memory" class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 will-change-transform" />
+      <div id="cover-fallback" class="absolute inset-0 bg-gradient-to-br from-ivory via-cream to-blush"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-wine/80 via-wine/35 to-transparent"></div>
+
+      <div class="relative z-10 w-full p-6 sm:p-10 text-ivory">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <button id="love-pulse-btn" type="button" class="no-print px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/25 hover:bg-white/35 backdrop-blur border border-white/40 transition">✦ Send Love Pulse</button>
+          <label class="no-print cursor-pointer px-3.5 py-1.5 rounded-full text-xs font-medium bg-ivory/90 text-wine hover:bg-white transition shadow">
+            Change Cover
+            <input id="cover-upload-input" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+
+        <h1 id="hero-names" class="font-serif text-4xl sm:text-6xl font-semibold tracking-tight leading-tight">Nabanita &amp; Tonmoy</h1>
+        <p id="hero-subtitle" class="hidden mt-2 text-ivory/90 max-w-2xl text-sm sm:text-base"></p>
+
+        <div id="counter-grid" class="mt-6 grid grid-cols-4 gap-2.5 sm:gap-4 max-w-lg">
+          <div class="rounded-2xl bg-white/18 backdrop-blur-md border border-white/30 px-3 py-2.5 text-center">
+            <div id="cnt-days" class="font-serif text-2xl sm:text-3xl font-semibold">0</div>
+            <div class="text-[11px] uppercase tracking-wider text-ivory/80">Days</div>
+          </div>
+          <div class="rounded-2xl bg-white/18 backdrop-blur-md border border-white/30 px-3 py-2.5 text-center">
+            <div id="cnt-hours" class="font-serif text-2xl sm:text-3xl font-semibold">00</div>
+            <div class="text-[11px] uppercase tracking-wider text-ivory/80">Hours</div>
+          </div>
+          <div class="rounded-2xl bg-white/18 backdrop-blur-md border border-white/30 px-3 py-2.5 text-center">
+            <div id="cnt-mins" class="font-serif text-2xl sm:text-3xl font-semibold">00</div>
+            <div class="text-[11px] uppercase tracking-wider text-ivory/80">Minutes</div>
+          </div>
+          <div class="rounded-2xl bg-white/18 backdrop-blur-md border border-white/30 px-3 py-2.5 text-center">
+            <div id="cnt-secs" class="font-serif text-2xl sm:text-3xl font-semibold">00</div>
+            <div class="text-[11px] uppercase tracking-wider text-ivory/80">Seconds</div>
+          </div>
+        </div>
+
+        <div class="no-print mt-6 flex flex-wrap gap-3">
+          <a href="#story" class="px-5 py-2.5 rounded-full text-sm font-medium bg-ivory text-wine hover:bg-cream transition shadow">Open Our Story</a>
+          <button id="hero-add-memory-btn" type="button" class="px-5 py-2.5 rounded-full text-sm font-medium bg-burgundy/90 hover:bg-burgundy text-ivory border border-white/30 transition">+ Add a Memory</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 space-y-20 pb-32">
+
+    <!-- 4. Our Story Timeline -->
+    <section id="story" class="space-y-10">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-rose font-medium">Chapters</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-wine">Our Story Timeline</h2>
+        </div>
+        <button id="timeline-add-btn" type="button" class="no-print px-4 py-2 rounded-full text-sm glass hover:bg-white/90 text-burgundy font-medium transition">+ Add Memory</button>
+      </div>
+      <div id="surprise-container"></div>
+      <div id="timeline-list" class="space-y-8"></div>
+    </section>
+
+    <!-- 5. Polaroid / Scrapbook Gallery -->
+    <section id="scrapbook" class="space-y-8">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-dusty font-medium">Keepsakes</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-wine">Polaroid Scrapbook</h2>
+      </div>
+      <div id="polaroid-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </section>
+
+    <!-- 6. Love Notes, Editable Feelings Quotes & Inbox Live Chat -->
+    <section id="notes" class="space-y-10">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-sage font-medium">Letters &amp; Whispers</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-wine">Love Notes &amp; Inbox</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Quotes Carousel + Edit/Customize Feelings -->
+        <div class="lg:col-span-5 glass rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-5">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs uppercase tracking-widest text-rose">Shared Feelings &amp; Quotes</span>
+              <div class="no-print flex items-center gap-1.5">
+                <button id="quote-edit-btn" type="button" class="px-2.5 py-1 rounded-full text-[11px] bg-cream hover:bg-blush/70 text-wine">Edit</button>
+                <button id="quote-add-btn" type="button" class="px-2.5 py-1 rounded-full text-[11px] bg-burgundy text-ivory hover:bg-wine">+ Add</button>
+                <button id="quote-delete-btn" type="button" class="px-2.5 py-1 rounded-full text-[11px] bg-blush/60 hover:bg-blush text-wine">Delete</button>
+              </div>
+            </div>
+            <blockquote id="quote-text" class="font-serif italic text-2xl sm:text-3xl text-wine leading-snug"></blockquote>
+            <p id="quote-author" class="mt-3 text-sm text-muted"></p>
+
+            <form id="quote-editor-form" class="no-print hidden mt-4 p-3.5 rounded-2xl bg-ivory/90 border border-blush space-y-2.5">
+              <input id="quote-author-input" type="text" maxlength="40" placeholder="Who is sharing? (e.g. Nabanita or Tonmoy)" class="w-full px-3 py-1.5 rounded-xl bg-white border border-blush text-xs" />
+              <textarea id="quote-text-input" rows="2" maxlength="220" required placeholder="Write your feeling or quote..." class="w-full px-3 py-2 rounded-xl bg-white border border-blush text-xs"></textarea>
+              <div class="flex justify-end gap-2">
+                <button id="quote-cancel-btn" type="button" class="px-3 py-1 rounded-full text-xs glass text-wine">Cancel</button>
+                <button type="submit" class="px-3.5 py-1 rounded-full text-xs bg-burgundy text-ivory">Save Quote</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="no-print flex items-center justify-between pt-2">
+            <div id="quote-dots" class="flex gap-1.5"></div>
+            <div class="flex gap-2">
+              <button id="quote-prev-btn" type="button" class="px-3.5 py-1.5 rounded-full text-xs glass hover:bg-white/90 text-wine">Prev</button>
+              <button id="quote-next-btn" type="button" class="px-3.5 py-1.5 rounded-full text-xs bg-burgundy text-ivory hover:bg-wine">Next</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Framed Anniversary Letter -->
+        <div class="lg:col-span-7 glass rounded-3xl p-6 sm:p-8 border border-blush/80">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs uppercase tracking-widest text-burgundy">Anniversary Letter</span>
+            <span class="text-xs text-muted">♡</span>
+          </div>
+          <div id="letter-body" class="space-y-4 font-serif text-xl text-ink/95 leading-relaxed whitespace-pre-line"></div>
+        </div>
+      </div>
+
+      <!-- Feelings Check-in + Inbox-Style Ephemeral Live Chat -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 glass rounded-3xl p-6 space-y-4">
+          <h3 class="font-serif text-2xl font-semibold text-wine">Feelings Check-In</h3>
+          <div id="mood-chips" class="flex flex-wrap gap-2">
+            <button type="button" data-mood="Missing you" class="mood-chip px-3 py-1.5 rounded-full text-xs glass hover:bg-blush/60 transition">Missing you</button>
+            <button type="button" data-mood="Grateful" class="mood-chip px-3 py-1.5 rounded-full text-xs glass hover:bg-blush/60 transition">Grateful</button>
+            <button type="button" data-mood="Soft & sleepy" class="mood-chip px-3 py-1.5 rounded-full text-xs glass hover:bg-blush/60 transition">Soft &amp; sleepy</button>
+            <button type="button" data-mood="Butterflies" class="mood-chip px-3 py-1.5 rounded-full text-xs glass hover:bg-blush/60 transition">Butterflies</button>
+          </div>
+          <input id="mood-note-input" type="text" maxlength="120" placeholder="Add a short feeling note..." class="w-full px-4 py-2.5 rounded-2xl bg-ivory/80 border border-blush text-sm focus:outline-none focus:border-burgundy" />
+          <button id="save-mood-btn" type="button" class="w-full py-2.5 rounded-full text-sm font-medium bg-burgundy text-ivory hover:bg-wine transition">Share Feeling</button>
+          <div id="mood-status" class="text-xs text-muted"></div>
+        </div>
+
+        <!-- Inbox-Style Live Chat -->
+        <div class="lg:col-span-8 glass rounded-3xl p-5 sm:p-6 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-blush/60">
+            <div class="flex items-center gap-2.5">
+              <h3 class="font-serif text-2xl font-semibold text-wine">Live Inbox</h3>
+              <span id="chat-unread-badge" class="px-2 py-0.5 rounded-full text-[11px] bg-burgundy text-ivory">0 unread</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="mark-read-btn" type="button" class="px-3 py-1 rounded-full text-xs glass hover:bg-white text-wine">Mark all read</button>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-cream text-burgundy">1h TTL</span>
+            </div>
+          </div>
+
+          <div class="hidden">
+            <label class="text-muted shrink-0">Cloud inbox:</label>
+            <input id="relay-topic-input" type="text" placeholder="e.g. nabanita-tonmoy-2025" class="flex-1 min-w-[160px] px-3 py-1.5 rounded-xl bg-ivory/90 border border-blush text-xs" />
+            <button id="relay-connect-btn" type="button" class="px-3 py-1.5 rounded-full bg-sage text-ivory font-medium hover:opacity-90">Connect</button>
+            <span id="relay-status" class="text-[11px] text-muted">Local tab sync</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 flex-1 min-h-[260px]">
+            <div id="inbox-threads" class="md:col-span-4 rounded-2xl bg-ivory/75 border border-white/80 p-2 space-y-1.5"></div>
+            <div class="md:col-span-8 flex flex-col rounded-2xl bg-ivory/75 border border-white/80 overflow-hidden">
+              <div id="chat-messages" class="flex-1 max-h-[250px] overflow-y-auto p-3.5 space-y-2.5"></div>
+              <form id="chat-form" class="p-2.5 border-t border-blush/50 bg-ivory/90 space-y-1.5">
+                <div class="flex gap-2">
+                  <select id="chat-sender-select" class="px-2.5 py-2 rounded-xl bg-white border border-blush text-xs text-wine">
+                    <option value="Nabanita">Nabanita</option>
+                    <option value="Tonmoy">Tonmoy</option>
+                  </select>
+                  <input id="chat-input" type="text" maxlength="200" placeholder="Write in this inbox thread (max 200 chars)..." class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-blush text-sm focus:outline-none focus:border-burgundy" />
+                  <button type="submit" class="px-4 py-2 rounded-xl text-sm font-medium bg-burgundy text-ivory hover:bg-wine transition">Send</button>
+                </div>
+                <div class="flex justify-between text-[11px] text-muted px-1">
+                  <span id="chat-sync-status">Ready</span>
+                  <span id="chat-char-count">0 / 200</span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Bucket List & Future Dates -->
+    <section id="future" class="space-y-6">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-burgundy font-medium">Ahead of Us</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-wine">Bucket List &amp; Future Dates</h2>
+      </div>
+      <div class="glass rounded-3xl p-6 sm:p-8 space-y-5">
+        <form id="bucket-form" class="flex flex-col sm:flex-row gap-3">
+          <input id="bucket-input" type="text" required placeholder="Add a dream date, trip, or promise..." class="flex-1 px-4 py-2.5 rounded-2xl bg-ivory/85 border border-blush text-sm focus:outline-none focus:border-burgundy" />
+          <button type="submit" class="px-5 py-2.5 rounded-2xl text-sm font-medium bg-burgundy text-ivory hover:bg-wine transition">+ Add Dream</button>
+        </form>
+        <ul id="bucket-list" class="divide-y divide-blush/50"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- 2. Floating Bottom Audio Dock -->
+  <div id="audio-dock" class="no-print fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-2xl glass-strong rounded-full px-4 py-2.5 flex items-center gap-3">
+    <button id="audio-play-btn" type="button" class="w-10 h-10 rounded-full bg-burgundy text-ivory hover:bg-wine flex items-center justify-center shrink-0 transition">▶</button>
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center justify-between text-[11px] text-muted mb-1">
+        <span id="audio-track-label" class="truncate font-medium text-wine">Gentle Chime Fallback</span>
+        <span id="audio-time-label">0:00 / 0:30</span>
+      </div>
+      <div class="h-1.5 rounded-full bg-blush/60 overflow-hidden">
+        <div id="audio-progress-bar" class="h-full w-0 bg-burgundy transition-all duration-200"></div>
+      </div>
+    </div>
+    <label class="cursor-pointer px-3 py-1.5 rounded-full text-xs bg-cream hover:bg-blush/70 text-wine font-medium shrink-0 transition">
+      Upload Memo
+      <input id="audio-upload-input" type="file" accept="audio/*" class="hidden" />
+    </label>
+    <button id="audio-loop-btn" type="button" class="px-2.5 py-1.5 rounded-full text-xs bg-burgundy text-ivory font-medium shrink-0 transition">Loop</button>
+  </div>
+
+  <!-- 8. Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-wine/60 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="glass-strong rounded-3xl max-w-2xl w-full overflow-hidden">
+      <div class="relative bg-cream flex items-center justify-center max-h-[62vh] overflow-hidden">
+        <img id="lightbox-img" src="" alt="" class="max-h-[62vh] w-full object-contain hidden" />
+        <div id="lightbox-svg" class="p-10 w-full flex items-center justify-center hidden"></div>
+        <button id="lightbox-close-btn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-ivory/90 text-wine font-semibold shadow">✕</button>
+      </div>
+      <div class="p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div id="lightbox-meta" class="text-xs uppercase tracking-wider text-rose"></div>
+            <h3 id="lightbox-title" class="font-serif text-2xl font-semibold text-wine"></h3>
+          </div>
+          <label class="cursor-pointer px-3.5 py-1.5 rounded-full text-xs bg-cream hover:bg-blush text-wine font-medium">
+            Replace Photo
+            <input id="lightbox-replace-input" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+        <p id="lightbox-caption" class="text-sm text-ink/90 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Memory Modal -->
+  <div id="memory-modal" class="fixed inset-0 z-50 hidden bg-wine/55 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="glass-strong rounded-3xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="memory-modal-title" class="font-serif text-2xl font-semibold text-wine">Add a Memory</h3>
+        <button id="memory-modal-close" type="button" class="text-muted hover:text-wine">✕</button>
+      </div>
+      <form id="memory-form" class="space-y-3">
+        <input type="hidden" id="mem-id" />
+        <input id="mem-title" type="text" required placeholder="Memory title" class="w-full px-3.5 py-2 rounded-xl bg-ivory/90 border border-blush text-sm" />
+        <div class="grid grid-cols-2 gap-3">
+          <input id="mem-date" type="text" placeholder="e.g. Dec 30, 2025" class="w-full px-3.5 py-2 rounded-xl bg-ivory/90 border border-blush text-sm" />
+          <input id="mem-location" type="text" placeholder="Location" class="w-full px-3.5 py-2 rounded-xl bg-ivory/90 border border-blush text-sm" />
+        </div>
+        <input id="mem-photo-url" type="url" placeholder="Photo URL (optional)" class="w-full px-3.5 py-2 rounded-xl bg-ivory/90 border border-blush text-sm" />
+        <label class="block text-xs text-muted">
+          Or upload photo (auto-compressed &amp; synced to Supabase if configured):
+          <input id="mem-photo-file" type="file" accept="image/*" class="mt-1 block w-full text-xs" />
+        </label>
+        <textarea id="mem-caption" rows="3" required placeholder="Quote or caption..." class="w-full px-3.5 py-2 rounded-xl bg-ivory/90 border border-blush text-sm"></textarea>
+        <label class="flex items-center gap-2 text-sm text-wine">
+          <input id="mem-surprise" type="checkbox" class="rounded accent-burgundy" />
+          Promote to First-Page Surprise
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="memory-cancel-btn" class="px-4 py-2 rounded-full text-sm glass">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full text-sm bg-burgundy text-ivory hover:bg-wine">Save Memory</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Slide-Over Customize Drawer -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-50 hidden bg-wine/45 backdrop-blur-xs"></div>
+  <aside id="customize-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md glass-strong translate-x-full transition-transform duration-300 overflow-y-auto p-6 space-y-6">
+    <div class="flex items-center justify-between border-b border-blush pb-3">
+      <h2 class="font-serif text-2xl font-semibold text-wine">Customize &amp; Room</h2>
+      <button id="close-customize-btn" type="button" class="text-muted hover:text-wine text-lg">✕</button>
+    </div>
+    <div class="space-y-2">
+      <div class="text-xs uppercase tracking-wider text-rose font-medium">Shareable Room Link</div>
+      <div class="flex gap-2">
+        <input id="room-link-input" type="text" readonly class="flex-1 px-3 py-2 rounded-xl bg-ivory/90 border border-blush text-xs" />
+        <button id="copy-room-link-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs bg-burgundy text-ivory">Copy</button>
+      </div>
+    </div>
+
+    <!-- Supabase Cloud Sync Config -->
+    <form id="supabase-form" class="space-y-2.5 border-t border-blush pt-4">
+      <div class="flex items-center justify-between">
+        <div class="text-xs uppercase tracking-wider text-rose font-medium">Supabase Cloud Sync</div>
+        <button id="sync-now-btn" type="button" class="px-2.5 py-1 rounded-full text-[11px] bg-sage text-ivory font-medium">Pull / Sync</button>
+      </div>
+      <input id="sb-url" type="url" placeholder="Supabase Project URL (https://xxxx.supabase.co)" class="w-full px-3 py-2 rounded-xl bg-ivory/90 border border-blush text-xs" />
+      <input id="sb-key" type="password" placeholder="Supabase anon public key" class="w-full px-3 py-2 rounded-xl bg-ivory/90 border border-blush text-xs" />
+      <input id="sb-bucket" type="text" placeholder="Storage bucket (default: story-media)" class="w-full px-3 py-2 rounded-xl bg-ivory/90 border border-blush text-xs" />
+      <div class="flex gap-2">
+        <button type="submit" class="flex-1 py-2 rounded-full text-xs font-medium bg-sage text-ivory hover:opacity-90 transition">Save &amp; Connect Cloud</button>
+        <button id="sb-clear-btn" type="button" class="px-3 py-2 rounded-full text-xs glass text-wine">Disconnect</button>
+      </div>
+      <p class="text-[11px] text-muted leading-relaxed">Table: <code>story_rooms(room_id, state, updated_at)</code>. Bucket: <code>story-media</code> (Public). Connect once in each browser using the same project and room. Import JSON after connecting to upload local backup media to the cloud.</p>
+    </form>
+
+    <form id="settings-form" class="space-y-3 border-t border-blush pt-4">
+      <div class="text-xs uppercase tracking-wider text-rose font-medium">Album Details</div>
+      <input id="set-names" type="text" placeholder="Couple names" class="w-full px-3.5 py-2 rounded-xl bg-ivory/90 border border-blush text-sm" />
+      <input id="set-subtitle" type="text" placeholder="Hero subtitle (optional)" class="w-full px-3.5 py-2 rounded-xl bg-ivory/90 border border-blush text-sm" />
+      <label class="block text-xs text-muted">
+        Proposal / Anniversary Start (2025 calendar)
+        <input id="set-start-date" type="datetime-local" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-ivory/90 border border-blush text-sm" />
+      </label>
+      <input id="set-relay-topic" type="text" style="display:none" placeholder="Live Inbox Relay Topic (ntfy.sh)" class="w-full px-3.5 py-2 rounded-xl bg-ivory/90 border border-blush text-sm" />
+      <textarea id="set-surprise-note" rows="2" placeholder="Hidden First-Page Surprise note" class="w-full px-3.5 py-2 rounded-xl bg-ivory/90 border border-blush text-sm"></textarea>
+      <textarea id="set-letter" rows="5" placeholder="Anniversary letter" class="w-full px-3.5 py-2 rounded-xl bg-ivory/90 border border-blush text-sm"></textarea>
+      <button type="submit" class="w-full py-2.5 rounded-full text-sm font-medium bg-burgundy text-ivory hover:bg-wine transition">Save Settings</button>
+    </form>
+    <div class="border-t border-blush pt-4 space-y-2.5">
+      <div class="text-xs uppercase tracking-wider text-rose font-medium">Backup &amp; Reset</div>
+      <div class="flex flex-wrap gap-2">
+        <button id="export-json-btn" type="button" class="px-3.5 py-2 rounded-full text-xs glass hover:bg-white text-wine font-medium">Export JSON</button>
+        <label class="cursor-pointer px-3.5 py-2 rounded-full text-xs glass hover:bg-white text-wine font-medium">
+          Import JSON
+          <input id="import-json-input" type="file" accept="application/json" class="hidden" />
+        </label>
+        <button id="reset-defaults-btn" type="button" class="px-3.5 py-2 rounded-full text-xs bg-blush/70 hover:bg-blush text-wine font-medium">Reset Defaults</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast-container" class="no-print fixed top-20 right-4 z-[70] space-y-2 max-w-xs"></div>
+
+  <script>
+    (function () {
+      const STORAGE_VERSION = 'our_story_glass_v3';
+      const SB_CONFIG_KEY = 'our_story_supabase_cfg_v1';
+      const MEDIA_DB_NAME = 'our_story_media_v1';
+      const MEDIA_STORE = 'blobs';
+      const IDB_PREFIX = 'idb:';
+      const urlParams = new URLSearchParams(window.location.search);
+      const roomId = (urlParams.get('room') || 'default').replace(/[^a-zA-Z0-9_-]/g, '') || 'default';
+      const storageKey = `${STORAGE_VERSION}:${roomId}`;
+      const ONE_HOUR_MS = 60 * 60 * 1000;
+
+      // Optional hard-coded defaults (can also be entered in Customize -> Supabase Cloud Sync)
+      const DEFAULT_SUPABASE = {
+        url: '',
+        anonKey: '',
+        bucket: 'story-media'
+      };
+
+      const THREADS = [
+        { id: 'main', label: 'Main Inbox', sub: 'Everyday love notes' },
+        { id: 'late-night', label: 'Late Night', sub: 'Soft & sleepy whispers' },
+        { id: 'future', label: 'Future Plans', sub: 'Dates & dreams' }
+      ];
+
+      const DEFAULT_STATE = {
+        coupleNames: 'Nabanita & Tonmoy',
+        subtitle: '',
+        startDate: '2025-12-30T10:40',
+        coverPhoto: '',
+        relayTopic: `our-story-${roomId}`,
+        surpriseNote: 'At 10:40 AM on December 30, 2025, my whole calendar changed forever. Thank you for saying yes.',
+        letter: 'My dearest Tonmoy,\n\nLooking back at December 30, 2025, I still remember how softly the world paused at 10:40 AM.\n\nMay this keepsake hold our quiet mornings, inside jokes, and every dream still waiting for us.',
+        loopAudio: true,
+        voiceMemoRef: '',
+        voiceMemoName: '',
+        memories: [
+          { id: 'm-1', title: 'The 10:40 AM Proposal', date: 'Dec 30, 2025', location: 'Our Forever Start', caption: 'The moment a simple question turned into our favorite chapter.', photo: '', isSurprise: true },
+          { id: 'm-2', title: 'First Quiet Coffee', date: 'Jan 14, 2026', location: 'Corner Cafe', caption: 'Talking for hours while rain traced glass bubbles on the window.', photo: '', isSurprise: false },
+          { id: 'm-3', title: 'Evening Walk & Butterflies', date: 'Mar 22, 2026', location: 'Riverside', caption: 'Golden light, soft breeze, and the easiest laughter.', photo: '', isSurprise: false }
+        ],
+        quotes: [
+          { id: 'q-1', text: 'In every lifetime, I would still find my way back to that 10:40 AM.', author: 'Nabanita' },
+          { id: 'q-2', text: 'Home isn’t a place on a map; it’s your voice in the quiet.', author: 'Tonmoy' },
+          { id: 'q-3', text: 'Small moments kept with care become the richest archive.', author: 'Our Story' }
+        ],
+        bucketList: [
+          { id: 'b-1', text: 'Watch sunrise by the sea on our next anniversary', done: false },
+          { id: 'b-2', text: 'Frame a handwritten letter from both of us', done: true }
+        ],
+        mood: { chip: 'Butterflies', note: 'Still smiling about 2025.', updatedAt: Date.now() },
+        activeThread: 'main',
+        chat: []
+      };
+
+      /* ---------------- Supabase Config & REST Helpers ---------------- */
+      function loadSupabaseConfig() {
+        try {
+          const raw = localStorage.getItem(SB_CONFIG_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return {
+            url: (parsed.url || DEFAULT_SUPABASE.url || '').trim().replace(/\/+$/, ''),
+            anonKey: (parsed.anonKey || DEFAULT_SUPABASE.anonKey || '').trim(),
+            bucket: (parsed.bucket || DEFAULT_SUPABASE.bucket || 'story-media').trim() || 'story-media'
+          };
+        } catch {
+          return { ...DEFAULT_SUPABASE };
+        }
+      }
+
+      let sbConfig = loadSupabaseConfig();
+
+      function isSupabaseConfigured() {
+        return Boolean(sbConfig.url && sbConfig.anonKey);
+      }
+
+      function setCloudStatus(text, tone = 'local') {
+        const pill = document.getElementById('cloud-status-pill');
+        if (!pill) return;
+        pill.textContent = text;
+        pill.className = tone === 'ok'
+          ? 'inline-flex px-2.5 py-1 rounded-full text-[11px] bg-sage/20 text-wine border border-sage/50 font-medium'
+          : tone === 'err'
+          ? 'inline-flex px-2.5 py-1 rounded-full text-[11px] bg-blush text-wine border border-rose/50 font-medium'
+          : 'inline-flex px-2.5 py-1 rounded-full text-[11px] bg-cream text-muted border border-blush/70';
+      }
+
+      function sbHeaders(extra = {}) {
+        return {
+          apikey: sbConfig.anonKey,
+          Authorization: `Bearer ${sbConfig.anonKey}`,
+          ...extra
+        };
+      }
+
+      let cloudVersion = null;
+      let dirty = false, syncing = false, changeNumber = 0, conflict = false;
+
+      async function sbPullRoomState() {
+        const endpoint = `${sbConfig.url}/rest/v1/story_rooms?room_id=eq.${encodeURIComponent(roomId)}&select=state,updated_at`;
+        const res = await fetch(endpoint, { headers: sbHeaders(), cache: 'no-store' });
+        if (!res.ok) throw new Error(`Supabase read failed (${res.status})`);
+        const rows = await res.json();
+        return rows[0] || null;
+      }
+
+      async function sbPushRoomState(slimState) {
+        const stamp = new Date().toISOString();
+        const row = { room_id: roomId, state: slimState, updated_at: stamp };
+        const base = `${sbConfig.url}/rest/v1/story_rooms`;
+        let res;
+        if (cloudVersion === null) {
+          res = await fetch(base, {
+            method: 'POST',
+            headers: sbHeaders({ 'Content-Type': 'application/json', Prefer: 'return=representation' }),
+            body: JSON.stringify(row)
+          });
+        } else {
+          const endpoint = `${base}?room_id=eq.${encodeURIComponent(roomId)}&updated_at=eq.${encodeURIComponent(cloudVersion)}`;
+          res = await fetch(endpoint, {
+            method: 'PATCH',
+            headers: sbHeaders({ 'Content-Type': 'application/json', Prefer: 'return=representation' }),
+            body: JSON.stringify(row)
+          });
+        }
+        if (res.status === 409) throw new Error('CONFLICT');
+        if (!res.ok) throw new Error(`Supabase save failed (${res.status}): ${await res.text()}`);
+        const rows = await res.json();
+        if (!rows.length) throw new Error('CONFLICT');
+        cloudVersion = rows[0].updated_at;
+      }
+
+      async function sbUploadBlob(blob, kind, ext = 'jpg') {
+        if (!isSupabaseConfigured()) return null;
+        const objectPath = `${roomId}/${kind}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
+        const uploadUrl = `${sbConfig.url}/storage/v1/object/${encodeURIComponent(sbConfig.bucket)}/${objectPath.split('/').map(encodeURIComponent).join('/')}`;
+        const res = await fetch(uploadUrl, {
+          method: 'POST',
+          headers: sbHeaders({
+            'Content-Type': blob.type || 'application/octet-stream',
+            'x-upsert': 'true'
+          }),
+          body: blob
+        });
+        if (!res.ok) throw new Error(`Storage upload failed (${res.status})`);
+        return `${sbConfig.url}/storage/v1/object/public/${encodeURIComponent(sbConfig.bucket)}/${objectPath.split('/').map(encodeURIComponent).join('/')}`;
+      }
+
+      /* ---------------- IndexedDB Media Layer (Offline Cache) ---------------- */
+      let mediaDbPromise = null;
+      const mediaUrlCache = new Map();
+
+      function openMediaDb() {
+        if (mediaDbPromise) return mediaDbPromise;
+        mediaDbPromise = new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
+          const req = indexedDB.open(MEDIA_DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(MEDIA_STORE)) {
+              db.createObjectStore(MEDIA_STORE, { keyPath: 'key' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error || new Error('IndexedDB open failed'));
+        });
+        return mediaDbPromise;
+      }
+
+      function makeMediaKey(kind) {
+        return `${IDB_PREFIX}${roomId}:${kind}:${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      }
+
+      function isMediaRef(val) {
+        return typeof val === 'string' && val.startsWith(IDB_PREFIX);
+      }
+
+      async function idbPutBlob(key, blob) {
+        const db = await openMediaDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(MEDIA_STORE, 'readwrite');
+          tx.objectStore(MEDIA_STORE).put({ key, blob, savedAt: Date.now() });
+          tx.oncomplete = () => resolve(key);
+          tx.onerror = () => reject(tx.error || new Error('IndexedDB write failed'));
+        });
+      }
+
+      async function idbGetBlob(key) {
+        if (!isMediaRef(key)) return null;
+        const db = await openMediaDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(MEDIA_STORE, 'readonly');
+          const req = tx.objectStore(MEDIA_STORE).get(key);
+          req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+          req.onerror = () => reject(req.error || new Error('IndexedDB read failed'));
+        });
+      }
+
+      async function idbDeleteBlob(key) {
+        if (!isMediaRef(key)) return;
+        const cached = mediaUrlCache.get(key);
+        if (cached) {
+          URL.revokeObjectURL(cached);
+          mediaUrlCache.delete(key);
+        }
+        try {
+          const db = await openMediaDb();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(MEDIA_STORE, 'readwrite');
+            tx.objectStore(MEDIA_STORE).delete(key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (err) {
+          console.warn('IDB delete warning:', err);
+        }
+      }
+
+      async function dataUrlToBlob(dataUrl) {
+        const res = await fetch(dataUrl);
+        return res.blob();
+      }
+
+      function blobToDataUrl(blob) {
+        return new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.onerror = () => reject(new Error('Blob read failed'));
+          r.readAsDataURL(blob);
+        });
+      }
+
+      function getMediaSrc(ref) {
+        if (!ref) return '';
+        if (!isMediaRef(ref)) return ref; // public Supabase URL or http(s) URL
+        return mediaUrlCache.get(ref) || '';
+      }
+
+      async function hydrateMediaUrls(targetState) {
+        const refs = new Set();
+        if (isMediaRef(targetState.coverPhoto)) refs.add(targetState.coverPhoto);
+        if (isMediaRef(targetState.voiceMemoRef)) refs.add(targetState.voiceMemoRef);
+        (targetState.memories || []).forEach(m => {
+          if (isMediaRef(m.photo)) refs.add(m.photo);
+        });
+
+        await Promise.all(Array.from(refs).map(async (ref) => {
+          if (mediaUrlCache.has(ref)) return;
+          try {
+            const blob = await idbGetBlob(ref);
+            if (blob) mediaUrlCache.set(ref, URL.createObjectURL(blob));
+          } catch (err) {
+            console.error('Hydrate media failed:', ref, err);
+          }
+        }));
+      }
+
+      function revokeAllMediaUrls() {
+        mediaUrlCache.forEach(url => URL.revokeObjectURL(url));
+        mediaUrlCache.clear();
+      }
+
+      /* ---------------- State & Persistence ---------------- */
+      function cloneDefaults() {
+        if (typeof structuredClone === 'function') return structuredClone(DEFAULT_STATE);
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      function loadLocalState() {
+        try {
+          const raw = localStorage.getItem(storageKey);
+          if (!raw) return cloneDefaults();
+          const parsed = JSON.parse(raw);
+          const merged = { ...cloneDefaults(), ...parsed };
+          if (!merged.voiceMemoRef && parsed.voiceMemoDataUrl) {
+            merged.voiceMemoRef = parsed.voiceMemoDataUrl;
+          }
+          delete merged.voiceMemoDataUrl;
+          return merged;
+        } catch (err) {
+          console.error('Load failed:', err);
+          return cloneDefaults();
+        }
+      }
+
+      let state = loadLocalState();
+      let quoteIdx = 0;
+      let quoteMode = null;
+      let selectedMood = state.mood?.chip || 'Butterflies';
+      let activeLightboxMemoryId = null;
+      let relaySource = null;
+      let cloudSyncTimer = null;
+      const seenMessageIds = new Set((state.chat || []).map(m => m.id));
+
+      function showToast(msg) {
+        const el = document.createElement('div');
+        el.className = 'glass-strong px-4 py-2.5 rounded-2xl text-xs text-wine font-medium border border-blush';
+        el.textContent = msg;
+        document.getElementById('toast-container').appendChild(el);
+        setTimeout(() => el.remove(), 4200);
+      }
+
+      function buildSlimState() {
+        pruneExpiredChat();
+        const slim = { ...state };
+        delete slim.voiceMemoDataUrl;
+        return slim;
+      }
+
+      async function pushCloudNow(silent = true) {
+        if (!isSupabaseConfigured() || syncing || conflict || !dirty) return false;
+        syncing = true;
+        const version = changeNumber;
+        try {
+          setCloudStatus('Syncing…');
+          await sbPushRoomState(buildSlimState());
+          dirty = changeNumber !== version;
+          setCloudStatus('Cloud synced', 'ok');
+          if (!silent) showToast('Synced to Supabase');
+          return true;
+        } catch (err) {
+          console.error('Cloud push error:', err);
+          conflict = err.message === 'CONFLICT';
+          setCloudStatus(conflict ? 'Conflict — pull required' : 'Cloud error', 'err');
+          showToast(conflict ? 'Another device changed this room. Export a backup, then Pull / Sync.' : 'Cloud save failed. Check connection and permissions.');
+          return false;
+        } finally {
+          syncing = false;
+          if (dirty && !conflict && changeNumber !== version) scheduleCloudPush();
+        }
+      }
+
+      function scheduleCloudPush() {
+        if (!isSupabaseConfigured()) return;
+        clearTimeout(cloudSyncTimer);
+        cloudSyncTimer = setTimeout(() => pushCloudNow(true), 500);
+      }
+
+      function saveState(toastOnFail = true, syncCloud = true) {
+        const slim = buildSlimState();
+        let localOk = false;
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(slim));
+          localOk = true;
+        } catch (err) {
+          console.error('Local save failed:', err);
+          if (toastOnFail) showToast('Local save failed. Export a backup.');
+        }
+        if (syncCloud && isSupabaseConfigured()) {
+          dirty = true;
+          changeNumber++;
+          scheduleCloudPush();
+        }
+        return localOk || isSupabaseConfigured();
+      }
+
+      async function pullFromCloudAndRender(notify = false) {
+        if (!isSupabaseConfigured() || syncing) return;
+        if (dirty && !conflict) {
+          await pushCloudNow(false);
+          if (dirty) return;
+        }
+        if (conflict && !confirm('Discard unsynced local edits and load the cloud version? Export JSON first if needed.')) return;
+        syncing = true;
+        try {
+          const row = await sbPullRoomState();
+          if (row) {
+            state = { ...cloneDefaults(), ...row.state };
+            delete state.voiceMemoDataUrl;
+            cloudVersion = row.updated_at;
+            dirty = false; conflict = false;
+            saveState(false, false);
+            await hydrateMediaUrls(state);
+            memoAudio.pause();
+            isPlaying = false;
+            memoAudio.src = getMediaSrc(state.voiceMemoRef) || '';
+            selectedMood = state.mood?.chip || 'Butterflies';
+            renderAll(); updateAudioUI();
+            if (notify) showToast('Loaded latest cloud data');
+          } else {
+            // First connection to an empty room: upload local media before publishing.
+            const migrated = await uploadLocalMedia(state);
+            state = migrated;
+            saveState(false, false);
+            cloudVersion = null;
+            dirty = true;
+            renderAll();
+          }
+          setCloudStatus('Cloud synced', 'ok');
+        } catch (err) {
+          console.error(err); setCloudStatus('Cloud error', 'err');
+          if (notify) showToast('Could not pull from Supabase');
+        } finally { syncing = false; }
+        if (dirty && !conflict) scheduleCloudPush();
+      }
+
+      // Poll for changes without overwriting unsaved edits or active forms.
+      async function pollCloud() {
+        if (!isSupabaseConfigured() || syncing || dirty || conflict || document.hidden) return;
+        const active = document.activeElement;
+        if (active && ['INPUT','TEXTAREA','SELECT'].includes(active.tagName)) return;
+        syncing = true;
+        const before = changeNumber;
+        try {
+          const row = await sbPullRoomState();
+          if (row && row.updated_at !== cloudVersion && !dirty && before === changeNumber) {
+            state = { ...cloneDefaults(), ...row.state };
+            cloudVersion = row.updated_at;
+            saveState(false, false);
+            await hydrateMediaUrls(state);
+            memoAudio.pause(); isPlaying = false;
+            memoAudio.src = getMediaSrc(state.voiceMemoRef) || '';
+            selectedMood = state.mood?.chip || 'Butterflies';
+            renderAll(); updateAudioUI();
+          }
+          setCloudStatus('Cloud synced', 'ok');
+        } catch (err) {
+          console.error(err); setCloudStatus('Cloud error', 'err');
+        } finally { syncing = false; }
+      }
+      setInterval(pollCloud, 5000);
+
+      async function storeMediaBlob(blob, kind, ext = 'jpg') {
+        if (isSupabaseConfigured()) {
+          try {
+            const publicUrl = await sbUploadBlob(blob, kind, ext);
+            if (publicUrl) return publicUrl;
+          } catch (err) {
+            console.warn('Supabase upload fallback to IndexedDB:', err);
+            throw err;
+          }
+        }
+        const ref = makeMediaKey(kind);
+        await idbPutBlob(ref, blob);
+        mediaUrlCache.set(ref, URL.createObjectURL(blob));
+        return ref;
+      }
+
+      // Convert device-only media references into shared cloud URLs.
+      // Only commit the updated state after every upload succeeds.
+      async function uploadLocalMedia(target) {
+        if (!isSupabaseConfigured()) return target;
+        const next = { ...target, memories: (target.memories || []).map(m => ({ ...m })) };
+        const converted = new Map();
+        async function convert(ref, kind) {
+          if (!ref || (!isMediaRef(ref) && !ref.startsWith('data:'))) return ref;
+          if (converted.has(ref)) return converted.get(ref);
+          const blob = ref.startsWith('data:') ? await dataUrlToBlob(ref) : await idbGetBlob(ref);
+          if (!blob) throw new Error('Local media missing: ' + kind);
+          const ext = blob.type.includes('png') ? 'png' : blob.type.includes('webp') ? 'webp' : blob.type.includes('audio') ? 'webm' : 'jpg';
+          const url = await sbUploadBlob(blob, kind, ext);
+          converted.set(ref, url);
+          return url;
+        }
+        next.coverPhoto = await convert(next.coverPhoto, 'cover');
+        next.voiceMemoRef = await convert(next.voiceMemoRef, 'audio');
+        for (const mem of next.memories) mem.photo = await convert(mem.photo, 'mem');
+        return next;
+      }
+
+      async function migrateLegacyDataUrls() {
+        let changed = false;
+        if (typeof state.coverPhoto === 'string' && state.coverPhoto.startsWith('data:')) {
+          try {
+            const blob = await dataUrlToBlob(state.coverPhoto);
+            state.coverPhoto = await storeMediaBlob(blob, 'cover', 'jpg');
+            changed = true;
+          } catch (err) {
+            console.warn('Cover migration skipped:', err);
+          }
+        }
+        if (typeof state.voiceMemoRef === 'string' && state.voiceMemoRef.startsWith('data:')) {
+          try {
+            const blob = await dataUrlToBlob(state.voiceMemoRef);
+            state.voiceMemoRef = await storeMediaBlob(blob, 'audio', 'webm');
+            changed = true;
+          } catch (err) {
+            console.warn('Audio migration skipped:', err);
+          }
+        }
+        for (const mem of state.memories || []) {
+          if (typeof mem.photo === 'string' && mem.photo.startsWith('data:')) {
+            try {
+              const blob = await dataUrlToBlob(mem.photo);
+              mem.photo = await storeMediaBlob(blob, 'mem', 'jpg');
+              changed = true;
+            } catch (err) {
+              console.warn('Memory photo migration skipped:', err);
+            }
+          }
+        }
+        if (changed) saveState(false);
+      }
+
+      function compressImageFile(file, maxWidth = 1400, quality = 0.78) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Failed to read image'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Invalid image file'));
+            img.onload = () => {
+              const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, Math.round((img.width || maxWidth) * scale));
+              canvas.height = Math.max(1, Math.round((img.height || maxWidth) * scale));
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              canvas.toBlob(
+                (blob) => blob ? resolve(blob) : reject(new Error('Compression failed')),
+                'image/jpeg',
+                quality
+              );
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function escapeHtml(s = '') {
+        return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      function svgPlaceholder(index = 0) {
+        const tones = [['#E6D3CE', '#B87D7B', '#6E3B46'], ['#DCE4EA', '#7E8F9E', '#4A262E'], ['#DCE5DF', '#7F9183', '#6E3B46']];
+        const [a, b, c] = tones[index % tones.length];
+        return `<svg viewBox="0 0 400 260" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="260" fill="${a}"/><circle cx="95" cy="70" r="44" fill="#FBF7F2" fill-opacity="0.55"/><circle cx="315" cy="195" r="58" fill="#FBF7F2" fill-opacity="0.45"/><path d="M200 175 C145 135, 120 95, 150 72 C172 56, 194 72, 200 88 C206 72, 228 56, 250 72 C280 95, 255 135, 200 175 Z" fill="${b}" fill-opacity="0.55"/><text x="200" y="228" text-anchor="middle" fill="${c}" font-family="Cormorant Garamond, serif" font-style="italic" font-size="22">Illustrated Keepsake</text></svg>`;
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('button, input, textarea, select, label, a')) return;
+        const h = document.createElement('span');
+        h.className = 'bloom-heart';
+        h.textContent = '♡';
+        h.style.left = `${e.clientX}px`;
+        h.style.top = `${e.clientY}px`;
+        h.style.setProperty('--bx', `${(Math.random() - 0.5) * 70}px`);
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1200);
+      });
+
+      document.getElementById('love-pulse-btn').addEventListener('click', () => {
+        for (let i = 0; i < 14; i++) {
+          setTimeout(() => {
+            const h = document.createElement('span');
+            h.className = 'bloom-heart';
+            h.textContent = i % 3 === 0 ? '✦' : '♡';
+            h.style.left = `${window.innerWidth * (0.2 + Math.random() * 0.6)}px`;
+            h.style.top = `${window.innerHeight * (0.55 + Math.random() * 0.25)}px`;
+            h.style.setProperty('--bx', `${(Math.random() - 0.5) * 140}px`);
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 1200);
+          }, i * 55);
+        }
+        showToast('Love pulse sent ♡');
+      });
+
+      function updateCounter() {
+        const start = new Date(state.startDate || '2025-12-30T10:40').getTime();
+        const diff = Math.max(0, Date.now() - start);
+        const totalSecs = Math.floor(diff / 1000);
+        document.getElementById('cnt-days').textContent = String(Math.floor(totalSecs / 86400));
+        document.getElementById('cnt-hours').textContent = String(Math.floor((totalSecs % 86400) / 3600)).padStart(2, '0');
+        document.getElementById('cnt-mins').textContent = String(Math.floor((totalSecs % 3600) / 60)).padStart(2, '0');
+        document.getElementById('cnt-secs').textContent = String(totalSecs % 60).padStart(2, '0');
+      }
+      setInterval(updateCounter, 1000);
+
+      window.addEventListener('scroll', () => {
+        const img = document.getElementById('cover-image');
+        if (img) img.style.transform = `translateY(${Math.min(window.scrollY * 0.14, 70)}px) scale(1.04)`;
+      }, { passive: true });
+
+      function renderQuotes() {
+        if (!state.quotes.length) state.quotes = [{ id: `q-${Date.now()}`, text: 'Write your first feeling together.', author: 'Us' }];
+        quoteIdx = ((quoteIdx % state.quotes.length) + state.quotes.length) % state.quotes.length;
+        const q = state.quotes[quoteIdx];
+        document.getElementById('quote-text').textContent = `“${q.text}”`;
+        document.getElementById('quote-author').textContent = `— ${q.author}`;
+        document.getElementById('quote-dots').innerHTML = state.quotes.map((_, i) =>
+          `<span class="w-2 h-2 rounded-full ${i === quoteIdx ? 'bg-burgundy' : 'bg-blush'}"></span>`
+        ).join('');
+      }
+
+      document.getElementById('quote-edit-btn').addEventListener('click', () => {
+        quoteMode = 'edit';
+        const q = state.quotes[quoteIdx];
+        document.getElementById('quote-author-input').value = q?.author || '';
+        document.getElementById('quote-text-input').value = q?.text || '';
+        document.getElementById('quote-editor-form').classList.remove('hidden');
+      });
+
+      document.getElementById('quote-add-btn').addEventListener('click', () => {
+        quoteMode = 'add';
+        document.getElementById('quote-author-input').value = '';
+        document.getElementById('quote-text-input').value = '';
+        document.getElementById('quote-editor-form').classList.remove('hidden');
+      });
+
+      document.getElementById('quote-cancel-btn').addEventListener('click', () => {
+        quoteMode = null;
+        document.getElementById('quote-editor-form').classList.add('hidden');
+      });
+
+      document.getElementById('quote-delete-btn').addEventListener('click', () => {
+        if (state.quotes.length <= 1) return showToast('Keep at least one quote');
+        state.quotes.splice(quoteIdx, 1);
+        quoteIdx = 0;
+        if (saveState()) { renderQuotes(); showToast('Quote removed'); }
+      });
+
+      document.getElementById('quote-editor-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const author = document.getElementById('quote-author-input').value.trim() || 'Us';
+        const text = document.getElementById('quote-text-input').value.trim();
+        if (!text) return;
+        if (quoteMode === 'add') {
+          state.quotes.push({ id: `q-${Date.now()}`, author, text });
+          quoteIdx = state.quotes.length - 1;
+        } else {
+          state.quotes[quoteIdx] = { ...state.quotes[quoteIdx], author, text };
+        }
+        quoteMode = null;
+        document.getElementById('quote-editor-form').classList.add('hidden');
+        if (saveState()) { renderQuotes(); showToast('Shared feeling saved'); }
+      });
+
+      function renderHeroAndLetter() {
+        document.title = `Our Story — ${state.coupleNames}`;
+        document.getElementById('nav-couple-names').textContent = state.coupleNames;
+        document.getElementById('hero-names').textContent = state.coupleNames;
+
+        const subtitleEl = document.getElementById('hero-subtitle');
+        const subText = (state.subtitle || '').trim();
+        subtitleEl.textContent = subText;
+        subtitleEl.classList.toggle('hidden', !subText);
+
+        document.getElementById('letter-body').textContent = state.letter;
+        document.getElementById('relay-topic-input').value = state.relayTopic || '';
+
+        const coverImg = document.getElementById('cover-image');
+        const coverFallback = document.getElementById('cover-fallback');
+        const coverUrl = getMediaSrc(state.coverPhoto);
+        if (coverUrl) {
+          coverImg.src = coverUrl;
+          coverImg.classList.remove('hidden');
+          coverFallback.classList.add('hidden');
+        } else {
+          coverImg.classList.add('hidden');
+          coverFallback.classList.remove('hidden');
+        }
+        updateCounter();
+      }
+
+      function renderTimeline() {
+        const surpriseEl = document.getElementById('surprise-container');
+        const listEl = document.getElementById('timeline-list');
+        const surpriseMem = state.memories.find(m => m.isSurprise) || state.memories[0];
+        const others = state.memories.filter(m => m.id !== surpriseMem?.id);
+
+        const surpriseUrl = surpriseMem ? getMediaSrc(surpriseMem.photo) : '';
+        surpriseEl.innerHTML = surpriseMem ? `
+          <article class="glass-strong rounded-3xl p-6 sm:p-8 border border-rose/35 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-5 rounded-2xl overflow-hidden aspect-[4/3] bg-cream cursor-pointer" onclick="window.__openLightbox('${surpriseMem.id}')">
+              ${surpriseUrl ? `<img src="${surpriseUrl}" alt="${escapeHtml(surpriseMem.title)}" class="w-full h-full object-cover" />` : svgPlaceholder(0)}
+            </div>
+            <div class="md:col-span-7 space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full text-xs bg-blush/70 text-wine font-medium">✦ First-Page Surprise</span>
+              <div class="text-xs text-muted">${escapeHtml(surpriseMem.date)} • ${escapeHtml(surpriseMem.location || '')}</div>
+              <h3 class="font-serif text-3xl font-semibold text-wine">${escapeHtml(surpriseMem.title)}</h3>
+              <p class="text-sm text-ink/90">${escapeHtml(surpriseMem.caption)}</p>
+              <div class="no-print flex flex-wrap gap-2 pt-1">
+                <button type="button" onclick="window.__toggleSurpriseNote()" class="px-3.5 py-1.5 rounded-full text-xs bg-burgundy text-ivory hover:bg-wine">Reveal Hidden Note</button>
+                <button type="button" onclick="window.__editMemory('${surpriseMem.id}')" class="px-3.5 py-1.5 rounded-full text-xs glass text-wine">Edit</button>
+              </div>
+              <div id="hidden-surprise-box" class="hidden mt-3 p-4 rounded-2xl bg-ivory/90 border border-blush font-serif italic text-lg text-burgundy">${escapeHtml(state.surpriseNote)}</div>
+            </div>
+          </article>` : '';
+
+        listEl.innerHTML = others.map((m, i) => {
+          const flip = i % 2 === 1;
+          const photoUrl = getMediaSrc(m.photo);
+          return `
+            <article class="glass rounded-3xl p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-5 ${flip ? 'md:order-2' : ''} rounded-2xl overflow-hidden aspect-[4/3] bg-cream cursor-pointer" onclick="window.__openLightbox('${m.id}')">
+                ${photoUrl ? `<img src="${photoUrl}" alt="${escapeHtml(m.title)}" class="w-full h-full object-cover" />` : svgPlaceholder(i + 1)}
+              </div>
+              <div class="md:col-span-7 space-y-2.5">
+                <div class="text-xs text-rose font-medium">${escapeHtml(m.date)} ${m.location ? '• ' + escapeHtml(m.location) : ''}</div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-wine">${escapeHtml(m.title)}</h3>
+                <p class="text-sm text-ink/90 leading-relaxed">${escapeHtml(m.caption)}</p>
+                <div class="no-print flex flex-wrap gap-2 pt-2">
+                  <button type="button" onclick="window.__editMemory('${m.id}')" class="px-3 py-1 rounded-full text-xs glass text-wine">Edit</button>
+                  <button type="button" onclick="window.__promoteSurprise('${m.id}')" class="px-3 py-1 rounded-full text-xs bg-cream text-burgundy">Promote to Surprise</button>
+                  <button type="button" onclick="window.__deleteMemory('${m.id}')" class="px-3 py-1 rounded-full text-xs bg-blush/60 text-wine">Remove</button>
+                </div>
+              </div>
+            </article>`;
+        }).join('');
+      }
+
+      function renderPolaroids() {
+        const tilts = ['-rotate-2', 'rotate-2', '-rotate-1', 'rotate-3', '-rotate-3', 'rotate-1'];
+        document.getElementById('polaroid-grid').innerHTML = state.memories.map((m, i) => {
+          const photoUrl = getMediaSrc(m.photo);
+          return `
+            <div class="polaroid ${tilts[i % tilts.length]} bg-ivory p-3.5 pb-5 rounded-2xl shadow-md border border-white cursor-pointer" onclick="window.__openLightbox('${m.id}')">
+              <div class="aspect-[4/3] rounded-xl overflow-hidden bg-cream mb-3">
+                ${photoUrl ? `<img src="${photoUrl}" alt="${escapeHtml(m.title)}" class="w-full h-full object-cover" />` : svgPlaceholder(i)}
+              </div>
+              <div class="font-serif text-xl text-wine font-medium">${escapeHtml(m.title)}</div>
+              <div class="text-xs text-muted">${escapeHtml(m.date)}</div>
+            </div>`;
+        }).join('');
+      }
+
+      function renderMood() {
+        document.querySelectorAll('.mood-chip').forEach(btn => {
+          const active = btn.dataset.mood === selectedMood;
+          btn.className = `mood-chip px-3 py-1.5 rounded-full text-xs transition ${active ? 'bg-burgundy text-ivory' : 'glass hover:bg-blush/60 text-wine'}`;
+        });
+        if (state.mood) document.getElementById('mood-status').textContent = `Latest: ${state.mood.chip}${state.mood.note ? ' — "' + state.mood.note + '"' : ''}`;
+      }
+
+      function pruneExpiredChat() {
+        const now = Date.now();
+        state.chat = (state.chat || []).filter(msg => (msg.expiresAt || 0) > now);
+      }
+
+      function renderInbox() {
+        pruneExpiredChat();
+        const activeThread = state.activeThread || 'main';
+        const unreadTotal = state.chat.filter(m => !m.read).length;
+        document.getElementById('chat-unread-badge').textContent = `${unreadTotal} unread`;
+
+        document.getElementById('inbox-threads').innerHTML = THREADS.map(t => {
+          const msgs = state.chat.filter(m => (m.thread || 'main') === t.id);
+          const unread = msgs.filter(m => !m.read).length;
+          const last = msgs[msgs.length - 1];
+          const isActive = t.id === activeThread;
+          return `
+            <button type="button" onclick="window.__selectThread('${t.id}')" class="w-full text-left p-2.5 rounded-xl transition ${isActive ? 'bg-blush/70 text-wine' : 'hover:bg-white/80 text-ink'}">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-semibold">${escapeHtml(t.label)}</span>
+                ${unread ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] bg-burgundy text-ivory">${unread}</span>` : ''}
+              </div>
+              <div class="text-[11px] text-muted truncate mt-0.5">${last ? escapeHtml(`${last.sender}: ${last.text}`) : escapeHtml(t.sub)}</div>
+            </button>`;
+        }).join('');
+
+        const threadMsgs = state.chat.filter(m => (m.thread || 'main') === activeThread);
+        const box = document.getElementById('chat-messages');
+        if (!threadMsgs.length) {
+          box.innerHTML = `<div class="text-xs text-muted text-center py-10">No messages in this thread yet. Say hi live!</div>`;
+          return;
+        }
+        const now = Date.now();
+        box.innerHTML = threadMsgs.map(msg => {
+          const remMins = Math.max(0, Math.ceil((msg.expiresAt - now) / 60000));
+          const isMine = msg.sender === document.getElementById('chat-sender-select').value;
+          return `
+            <div class="flex ${isMine ? 'justify-end' : 'justify-start'}">
+              <div class="max-w-[82%] p-3 rounded-2xl ${isMine ? 'bg-burgundy text-ivory' : 'bg-white border border-blush/70 text-ink'}">
+                <div class="flex items-center justify-between gap-3 text-[10px] ${isMine ? 'text-ivory/80' : 'text-muted'} mb-1">
+                  <span class="font-semibold">${escapeHtml(msg.sender)}</span>
+                  <span>${remMins}m left</span>
+                </div>
+                <p class="text-sm break-words leading-snug">${escapeHtml(msg.text)}</p>
+              </div>
+            </div>`;
+        }).join('');
+        box.scrollTop = box.scrollHeight;
+      }
+
+      window.__selectThread = (threadId) => {
+        state.activeThread = threadId;
+        state.chat.forEach(m => { if ((m.thread || 'main') === threadId) m.read = true; });
+        saveState(false);
+        renderInbox();
+      };
+
+      document.getElementById('mark-read-btn').addEventListener('click', () => {
+        state.chat.forEach(m => { m.read = true; });
+        saveState(false);
+        renderInbox();
+      });
+
+      const channel = null;
+
+      function ingestMessage(msg, fromRelay = false) {
+        if (!msg || !msg.id || seenMessageIds.has(msg.id)) return;
+        if ((msg.expiresAt || 0) <= Date.now()) return;
+        seenMessageIds.add(msg.id);
+        state.chat.push({ ...msg, read: fromRelay ? false : !!msg.read });
+        saveState(false);
+        renderInbox();
+        if (fromRelay) showToast(`New message from ${msg.sender}`);
+      }
+
+      if (channel) {
+        channel.onmessage = (ev) => {
+          if (ev.data?.type === 'chat' && ev.data.msg) ingestMessage(ev.data.msg, true);
+        };
+      }
+
+      function connectRelay(topic) {
+        if (relaySource) { relaySource.close(); relaySource = null; }
+        document.getElementById('relay-status').textContent = 'Supabase sync (5s polling)';
+      }
+
+      document.getElementById('relay-connect-btn').addEventListener('click', () => {
+        state.relayTopic = document.getElementById('relay-topic-input').value.trim();
+        saveState(false);
+        connectRelay(state.relayTopic);
+        showToast('Relay topic updated');
+      });
+
+      const chatInput = document.getElementById('chat-input');
+      chatInput.addEventListener('input', () => {
+        document.getElementById('chat-char-count').textContent = `${chatInput.value.length} / 200`;
+      });
+
+      document.getElementById('chat-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const text = chatInput.value.trim().slice(0, 200);
+        if (!text) return;
+        const msg = {
+          id: `c-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          thread: state.activeThread || 'main',
+          sender: document.getElementById('chat-sender-select').value,
+          text,
+          expiresAt: Date.now() + ONE_HOUR_MS,
+          read: true
+        };
+        seenMessageIds.add(msg.id);
+        state.chat.push(msg);
+        saveState();
+        renderInbox();
+        // Cloud polling delivers messages to other devices.
+
+        chatInput.value = '';
+        document.getElementById('chat-char-count').textContent = '0 / 200';
+      });
+      setInterval(renderInbox, 30000);
+
+      function renderBucket() {
+        document.getElementById('bucket-list').innerHTML = state.bucketList.map(item => `
+          <li class="py-3 flex items-center justify-between gap-3">
+            <label class="flex items-center gap-3 cursor-pointer flex-1">
+              <input type="checkbox" ${item.done ? 'checked' : ''} onchange="window.__toggleBucket('${item.id}')" class="w-4 h-4 accent-burgundy rounded" />
+              <span class="text-sm ${item.done ? 'line-through text-muted' : 'text-ink'}">${escapeHtml(item.text)}</span>
+            </label>
+            <button type="button" onclick="window.__deleteBucket('${item.id}')" class="no-print text-xs text-muted hover:text-burgundy">Delete</button>
+          </li>`).join('');
+      }
+
+      window.__toggleSurpriseNote = () => document.getElementById('hidden-surprise-box')?.classList.toggle('hidden');
+      window.__openLightbox = (id) => {
+        const mem = state.memories.find(m => m.id === id);
+        if (!mem) return;
+        activeLightboxMemoryId = id;
+        const img = document.getElementById('lightbox-img');
+        const svg = document.getElementById('lightbox-svg');
+        const photoUrl = getMediaSrc(mem.photo);
+        if (photoUrl) { img.src = photoUrl; img.classList.remove('hidden'); svg.classList.add('hidden'); }
+        else { svg.innerHTML = svgPlaceholder(0); svg.classList.remove('hidden'); img.classList.add('hidden'); }
+        document.getElementById('lightbox-meta').textContent = `${mem.date || ''} ${mem.location ? '• ' + mem.location : ''}`;
+        document.getElementById('lightbox-title').textContent = mem.title;
+        document.getElementById('lightbox-caption').textContent = mem.caption;
+        document.getElementById('lightbox-modal').classList.remove('hidden');
+      };
+      window.__editMemory = (id) => {
+        const mem = state.memories.find(m => m.id === id);
+        if (!mem) return;
+        document.getElementById('memory-modal-title').textContent = 'Edit Memory';
+        document.getElementById('mem-id').value = mem.id;
+        document.getElementById('mem-title').value = mem.title;
+        document.getElementById('mem-date').value = mem.date;
+        document.getElementById('mem-location').value = mem.location || '';
+        document.getElementById('mem-photo-url').value = mem.photo?.startsWith('http') ? mem.photo : '';
+        document.getElementById('mem-caption').value = mem.caption;
+        document.getElementById('mem-surprise').checked = !!mem.isSurprise;
+        document.getElementById('memory-modal').classList.remove('hidden');
+      };
+      window.__promoteSurprise = (id) => { state.memories.forEach(m => { m.isSurprise = m.id === id; }); if (saveState()) { renderTimeline(); showToast('Promoted to First-Page Surprise'); } };
+      window.__deleteMemory = async (id) => {
+        const target = state.memories.find(m => m.id === id);
+        state.memories = state.memories.filter(m => m.id !== id);
+        if (saveState()) {
+          if (target?.photo && isMediaRef(target.photo)) await idbDeleteBlob(target.photo);
+          renderAll();
+          showToast('Memory removed');
+        }
+      };
+      window.__toggleBucket = (id) => { const item = state.bucketList.find(b => b.id === id); if (item) item.done = !item.done; saveState(); renderBucket(); };
+      window.__deleteBucket = (id) => { state.bucketList = state.bucketList.filter(b => b.id !== id); saveState(); renderBucket(); };
+
+      function openNewMemoryModal() {
+        document.getElementById('memory-modal-title').textContent = 'Add a Memory';
+        document.getElementById('memory-form').reset();
+        document.getElementById('mem-id').value = '';
+        document.getElementById('memory-modal').classList.remove('hidden');
+      }
+      document.getElementById('hero-add-memory-btn').addEventListener('click', openNewMemoryModal);
+      document.getElementById('timeline-add-btn').addEventListener('click', openNewMemoryModal);
+      document.getElementById('memory-modal-close').addEventListener('click', () => document.getElementById('memory-modal').classList.add('hidden'));
+      document.getElementById('memory-cancel-btn').addEventListener('click', () => document.getElementById('memory-modal').classList.add('hidden'));
+
+      document.getElementById('memory-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('mem-id').value || `m-${Date.now()}`;
+        const existing = state.memories.find(m => m.id === id);
+        const file = document.getElementById('mem-photo-file').files[0];
+        const urlInput = document.getElementById('mem-photo-url').value.trim();
+        const isSurprise = document.getElementById('mem-surprise').checked;
+
+        let photoVal = urlInput || existing?.photo || '';
+        let newRef = '';
+        if (file) {
+          try {
+            const blob = await compressImageFile(file);
+            photoVal = await storeMediaBlob(blob, 'mem', 'jpg');
+            if (isMediaRef(photoVal)) newRef = photoVal;
+          } catch (err) {
+            console.error(err);
+            showToast('Could not save photo.');
+            return;
+          }
+        }
+
+        const prevMemories = state.memories.slice();
+        if (isSurprise) state.memories.forEach(m => { m.isSurprise = false; });
+        const record = {
+          id,
+          title: document.getElementById('mem-title').value.trim(),
+          date: document.getElementById('mem-date').value.trim() || 'Dec 30, 2025',
+          location: document.getElementById('mem-location').value.trim(),
+          caption: document.getElementById('mem-caption').value.trim(),
+          photo: photoVal,
+          isSurprise
+        };
+        state.memories = existing ? state.memories.map(m => m.id === id ? record : m) : [record, ...state.memories];
+        if (!saveState()) {
+          state.memories = prevMemories;
+          if (newRef) await idbDeleteBlob(newRef);
+          return;
+        }
+        if (newRef && existing?.photo && existing.photo !== newRef && isMediaRef(existing.photo)) {
+          await idbDeleteBlob(existing.photo);
+        }
+        renderAll();
+        document.getElementById('memory-modal').classList.add('hidden');
+        showToast(isSupabaseConfigured() ? 'Memory saved & syncing to cloud' : 'Memory saved locally');
+      });
+
+      document.getElementById('lightbox-close-btn').addEventListener('click', () => document.getElementById('lightbox-modal').classList.add('hidden'));
+      document.getElementById('lightbox-replace-input').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file || !activeLightboxMemoryId) return;
+        let savedRef = '';
+        try {
+          const blob = await compressImageFile(file);
+          savedRef = await storeMediaBlob(blob, 'mem', 'jpg');
+        } catch (err) {
+          console.error(err);
+          showToast('Could not replace photo.');
+          return;
+        }
+        const mem = state.memories.find(m => m.id === activeLightboxMemoryId);
+        if (!mem) return;
+        const prevPhoto = mem.photo;
+        mem.photo = savedRef;
+        if (!saveState()) {
+          mem.photo = prevPhoto;
+          if (isMediaRef(savedRef)) await idbDeleteBlob(savedRef);
+          return;
+        }
+        if (prevPhoto && prevPhoto !== savedRef && isMediaRef(prevPhoto)) await idbDeleteBlob(prevPhoto);
+        renderAll();
+        window.__openLightbox(activeLightboxMemoryId);
+        showToast('Photo replaced');
+      });
+
+      document.getElementById('cover-upload-input').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        let savedRef = '';
+        try {
+          const blob = await compressImageFile(file, 1600, 0.8);
+          savedRef = await storeMediaBlob(blob, 'cover', 'jpg');
+        } catch (err) {
+          console.error(err);
+          showToast('Could not save cover photo.');
+          return;
+        }
+        const prevPhoto = state.coverPhoto;
+        state.coverPhoto = savedRef;
+        if (!saveState()) {
+          state.coverPhoto = prevPhoto;
+          if (isMediaRef(savedRef)) await idbDeleteBlob(savedRef);
+          return;
+        }
+        if (prevPhoto && prevPhoto !== savedRef && isMediaRef(prevPhoto)) await idbDeleteBlob(prevPhoto);
+        renderHeroAndLetter();
+        showToast('Cover updated');
+      });
+
+      document.getElementById('quote-prev-btn').addEventListener('click', () => { quoteIdx -= 1; renderQuotes(); });
+      document.getElementById('quote-next-btn').addEventListener('click', () => { quoteIdx += 1; renderQuotes(); });
+
+      document.querySelectorAll('.mood-chip').forEach(btn => btn.addEventListener('click', () => { selectedMood = btn.dataset.mood; renderMood(); }));
+      document.getElementById('save-mood-btn').addEventListener('click', () => {
+        state.mood = { chip: selectedMood, note: document.getElementById('mood-note-input').value.trim(), updatedAt: Date.now() };
+        if (saveState()) { renderMood(); showToast('Feeling updated'); }
+      });
+
+      document.getElementById('bucket-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('bucket-input');
+        const text = input.value.trim(); if (!text) return;
+        state.bucketList.unshift({ id: `b-${Date.now()}`, text, done: false });
+        if (saveState()) { renderBucket(); input.value = ''; }
+      });
+
+      document.getElementById('print-pdf-btn').addEventListener('click', () => window.print());
+
+      const drawer = document.getElementById('customize-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const roomUrl = `${window.location.origin}${window.location.pathname}?room=${encodeURIComponent(roomId)}`;
+      document.getElementById('room-link-input').value = roomUrl;
+
+      function openDrawer() {
+        document.getElementById('sb-url').value = sbConfig.url || '';
+        document.getElementById('sb-key').value = sbConfig.anonKey || '';
+        document.getElementById('sb-bucket').value = sbConfig.bucket || 'story-media';
+        document.getElementById('set-names').value = state.coupleNames;
+        document.getElementById('set-subtitle').value = state.subtitle;
+        document.getElementById('set-start-date').value = state.startDate || '2025-12-30T10:40';
+        document.getElementById('set-relay-topic').value = state.relayTopic || '';
+        document.getElementById('set-surprise-note').value = state.surpriseNote;
+        document.getElementById('set-letter').value = state.letter;
+        backdrop.classList.remove('hidden'); drawer.classList.remove('translate-x-full');
+      }
+      function closeDrawer() { drawer.classList.add('translate-x-full'); backdrop.classList.add('hidden'); }
+      document.getElementById('open-customize-btn').addEventListener('click', openDrawer);
+      document.getElementById('close-customize-btn').addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      document.getElementById('copy-room-link-btn').addEventListener('click', () => { navigator.clipboard?.writeText(roomUrl); showToast('Room link copied'); });
+
+      document.getElementById('supabase-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        sbConfig = {
+          url: document.getElementById('sb-url').value.trim().replace(/\/+$/, ''),
+          anonKey: document.getElementById('sb-key').value.trim(),
+          bucket: (document.getElementById('sb-bucket').value.trim() || 'story-media')
+        };
+        localStorage.setItem(SB_CONFIG_KEY, JSON.stringify(sbConfig));
+        if (!isSupabaseConfigured()) {
+          setCloudStatus('Local only', 'local');
+          return showToast('Enter both URL and anon key');
+        }
+        cloudVersion = null; dirty = false; conflict = false;
+        await pullFromCloudAndRender(true);
+      });
+
+      document.getElementById('sb-clear-btn').addEventListener('click', () => {
+        sbConfig = { url: '', anonKey: '', bucket: 'story-media' };
+        localStorage.removeItem(SB_CONFIG_KEY);
+        document.getElementById('sb-url').value = '';
+        document.getElementById('sb-key').value = '';
+        setCloudStatus('Local only', 'local');
+        showToast('Supabase disconnected');
+      });
+
+      document.getElementById('sync-now-btn').addEventListener('click', async () => {
+        if (!isSupabaseConfigured()) return showToast('Save Supabase URL & key first');
+        await pullFromCloudAndRender(true);
+      });
+
+      document.getElementById('settings-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.coupleNames = document.getElementById('set-names').value.trim() || DEFAULT_STATE.coupleNames;
+        state.subtitle = document.getElementById('set-subtitle').value.trim();
+        state.startDate = document.getElementById('set-start-date').value || '2025-12-30T10:40';
+        state.relayTopic = document.getElementById('set-relay-topic').value.trim();
+        state.surpriseNote = document.getElementById('set-surprise-note').value;
+        state.letter = document.getElementById('set-letter').value;
+        if (saveState()) { renderAll(); connectRelay(state.relayTopic); closeDrawer(); showToast('Settings saved'); }
+      });
+
+      document.getElementById('export-json-btn').addEventListener('click', async () => {
+        const mediaBundle = {};
+        const refs = new Set();
+        if (isMediaRef(state.coverPhoto)) refs.add(state.coverPhoto);
+        if (isMediaRef(state.voiceMemoRef)) refs.add(state.voiceMemoRef);
+        (state.memories || []).forEach(m => { if (isMediaRef(m.photo)) refs.add(m.photo); });
+
+        for (const ref of refs) {
+          try {
+            const blob = await idbGetBlob(ref);
+            if (blob) mediaBundle[ref] = await blobToDataUrl(blob);
+          } catch {}
+        }
+
+        const payload = { ...state, _mediaBundle: mediaBundle };
+        delete payload.voiceMemoDataUrl;
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = `our-story-${roomId}.json`; a.click();
+        URL.revokeObjectURL(url); showToast('JSON backup exported');
+      });
+
+      document.getElementById('import-json-input').addEventListener('change', (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = async () => {
+          try {
+            const parsed = JSON.parse(r.result);
+            const bundle = parsed._mediaBundle || {};
+            for (const [ref, dataUrl] of Object.entries(bundle)) {
+              if (typeof dataUrl === 'string' && dataUrl.startsWith('data:')) {
+                const blob = await dataUrlToBlob(dataUrl);
+                await idbPutBlob(ref, blob);
+                mediaUrlCache.set(ref, URL.createObjectURL(blob));
+              }
+            }
+            const nextState = { ...cloneDefaults(), ...parsed };
+            delete nextState._mediaBundle;
+            delete nextState.voiceMemoDataUrl;
+            // When connected, migrate backup media before publishing it to other devices.
+            const imported = isSupabaseConfigured() ? await uploadLocalMedia(nextState) : nextState;
+            if (isSupabaseConfigured() && !confirm('Replace the current cloud album with this imported backup?')) return;
+            state = imported;
+            await hydrateMediaUrls(state);
+            memoAudio.pause();
+            memoAudio.src = getMediaSrc(state.voiceMemoRef) || '';
+            if (saveState()) { renderAll(); updateAudioUI(); showToast('JSON backup restored'); }
+          } catch (err) { console.error(err); showToast('Import failed. Check backup and cloud connection.'); }
+        };
+        r.readAsText(file);
+      });
+
+      document.getElementById('reset-defaults-btn').addEventListener('click', async () => {
+        const oldRefs = new Set();
+        if (isMediaRef(state.coverPhoto)) oldRefs.add(state.coverPhoto);
+        if (isMediaRef(state.voiceMemoRef)) oldRefs.add(state.voiceMemoRef);
+        (state.memories || []).forEach(m => { if (isMediaRef(m.photo)) oldRefs.add(m.photo); });
+        for (const ref of oldRefs) await idbDeleteBlob(ref);
+
+        memoAudio.pause();
+        memoAudio.src = '';
+        state = cloneDefaults();
+        if (saveState()) { renderAll(); updateAudioUI(); showToast('Reset to defaults'); }
+      });
+
+      let audioCtx = null, chimeTimer = null, chimeElapsed = 0, isPlaying = false;
+      const memoAudio = new Audio();
+      memoAudio.loop = state.loopAudio;
+
+      function playChord() {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        [261.63, 329.63, 392.0, 493.88].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.025, now + 0.4 + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.2);
+          osc.connect(gain).connect(audioCtx.destination); osc.start(now); osc.stop(now + 4.4);
+        });
+      }
+      function fmtTime(s) { const sec = Math.floor(s || 0); return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; }
+      function updateAudioUI() {
+        document.getElementById('audio-play-btn').textContent = isPlaying ? '❚❚' : '▶';
+        document.getElementById('ambient-toggle-btn').textContent = isPlaying ? '♪ Ambient: On' : '♪ Ambient: Off';
+        document.getElementById('audio-loop-btn').className = `px-2.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition ${memoAudio.loop ? 'bg-burgundy text-ivory' : 'glass text-wine'}`;
+        if (state.voiceMemoRef) {
+          document.getElementById('audio-track-label').textContent = state.voiceMemoName || 'Uploaded Voice Memo';
+          const dur = isFinite(memoAudio.duration) ? memoAudio.duration : 0, cur = memoAudio.currentTime || 0;
+          document.getElementById('audio-progress-bar').style.width = dur ? `${(cur / dur) * 100}%` : '0%';
+          document.getElementById('audio-time-label').textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+        } else {
+          document.getElementById('audio-track-label').textContent = 'Gentle Chime Fallback';
+          document.getElementById('audio-progress-bar').style.width = `${Math.min(100, (chimeElapsed / 30) * 100)}%`;
+          document.getElementById('audio-time-label').textContent = `${fmtTime(chimeElapsed)} / 0:30`;
+        }
+      }
+      function togglePlayback() {
+        if (state.voiceMemoRef) {
+          const url = getMediaSrc(state.voiceMemoRef);
+          if (!url) return showToast('Voice memo unavailable');
+          if (memoAudio.src !== url) memoAudio.src = url;
+          if (isPlaying) { memoAudio.pause(); isPlaying = false; } else { memoAudio.play().catch(() => {}); isPlaying = true; }
+          updateAudioUI(); return;
+        }
+        if (isPlaying) { clearInterval(chimeTimer); isPlaying = false; }
+        else {
+          isPlaying = true; playChord();
+          chimeTimer = setInterval(() => {
+            chimeElapsed += 1;
+            if (chimeElapsed >= 30) { if (memoAudio.loop) { chimeElapsed = 0; playChord(); } else { clearInterval(chimeTimer); isPlaying = false; } }
+            updateAudioUI();
+          }, 1000);
+        }
+        updateAudioUI();
+      }
+      document.getElementById('audio-play-btn').addEventListener('click', togglePlayback);
+      document.getElementById('ambient-toggle-btn').addEventListener('click', togglePlayback);
+      document.getElementById('audio-loop-btn').addEventListener('click', () => { memoAudio.loop = !memoAudio.loop; state.loopAudio = memoAudio.loop; saveState(false); updateAudioUI(); });
+      document.getElementById('audio-upload-input').addEventListener('change', async (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        const ext = (file.name.split('.').pop() || 'mp3').toLowerCase().replace(/[^a-z0-9]/g, '') || 'mp3';
+        let savedRef = '';
+        try {
+          savedRef = await storeMediaBlob(file, 'audio', ext);
+        } catch (err) {
+          console.error(err);
+          showToast('Could not save voice memo.');
+          return;
+        }
+        const prevRef = state.voiceMemoRef;
+        const prevName = state.voiceMemoName;
+        state.voiceMemoRef = savedRef;
+        state.voiceMemoName = file.name;
+        if (!saveState()) {
+          state.voiceMemoRef = prevRef;
+          state.voiceMemoName = prevName;
+          if (isMediaRef(savedRef)) await idbDeleteBlob(savedRef);
+          return;
+        }
+        if (prevRef && prevRef !== savedRef && isMediaRef(prevRef)) await idbDeleteBlob(prevRef);
+        memoAudio.pause();
+        memoAudio.src = getMediaSrc(savedRef);
+        isPlaying = false;
+        updateAudioUI();
+        showToast(`Saved memo: ${file.name}`);
+      });
+      memoAudio.addEventListener('timeupdate', updateAudioUI);
+      memoAudio.addEventListener('ended', () => { if (!memoAudio.loop) { isPlaying = false; updateAudioUI(); } });
+
+      window.addEventListener('beforeunload', revokeAllMediaUrls);
+
+      function renderAll() {
+        renderHeroAndLetter();
+        renderTimeline();
+        renderPolaroids();
+        renderQuotes();
+        renderMood();
+        renderInbox();
+        renderBucket();
+      }
+
+      (async function init() {
+        await hydrateMediaUrls(state);
+        renderAll();
+        updateAudioUI();
+        if (state.relayTopic) connectRelay(state.relayTopic);
+
+        if (isSupabaseConfigured()) {
+          await pullFromCloudAndRender(false);
+        } else {
+          setCloudStatus('Local only', 'local');
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
